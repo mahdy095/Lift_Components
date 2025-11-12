@@ -350,10 +350,14 @@ def get_embedded_data() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         Tuple of (components_df, defects_df, storung_df)
     """
     try:
-        # Default paths to embedded data
-        components_path = "/mnt/c/Users/Amr/Desktop/components/T_MD_COMPONENTS.xlsx"
-        defects_path = "/mnt/c/Users/Amr/Desktop/components/Defects_Component.xlsx"
-        storung_path = "/mnt/c/Users/Amr/Desktop/components/storung.xlsx"
+        # Get the directory where this script is located
+        import os
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+
+        # Default paths to embedded data (relative to script location)
+        components_path = os.path.join(script_dir, "T_MD_COMPONENTS.xlsx")
+        defects_path = os.path.join(script_dir, "Defects_Component.xlsx")
+        storung_path = os.path.join(script_dir, "storung.xlsx")
 
         components_df = pd.read_excel(components_path)
         defects_df = pd.read_excel(defects_path)
